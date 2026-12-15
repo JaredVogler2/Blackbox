@@ -39,3 +39,15 @@ def test_protocol_mcp(monkeypatch):
         else:
             import json
             assert json.loads(result["content"][0]["text"])==rest
+
+
+def test_hosted_studio_routes(monkeypatch):
+    from fastapi.testclient import TestClient
+    import app as hosted
+    monkeypatch.setenv("BLACKBOX_DB",str(hosted._demo_db))
+    with TestClient(hosted.app) as c:
+        for path in ["overview","sources","truths","sql","apis","tools","build","lineage/labor.actual_hours"]:
+            r=c.get("/v1/studio/"+path)
+            assert r.status_code==200,(path,r.text)
+        assert c.get("/v1/studio/overview").json()["counts"]["truths"]==28
+        assert c.post("/v1/studio/ask",json={"question":"rework hours by aircraft"}).status_code==200

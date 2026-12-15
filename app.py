@@ -9,6 +9,7 @@ from starlette.routing import Route
 from reference_implementation.db import seed
 from reference_implementation.api import app as local_app
 from reference_implementation.mcp_server import HostedMCP
+from reference_implementation.studio_api import router as studio_router
 
 _fixture=tempfile.TemporaryDirectory(prefix="blackbox-studio-")
 _demo_db=seed(Path(_fixture.name)/"demo.sqlite",aircraft=12,jobs=500)
@@ -16,8 +17,9 @@ os.environ["BLACKBOX_DB"]=str(_demo_db)
 ROOT=Path(__file__).parent/"reference_implementation"
 
 app=FastAPI(title="BlackBox | Intelligence Studio",version="1.0.0",description="Synthetic-only read-only data; browser-local candidate reviews. Shared REST and MCP engine.")
-routes=[r for r in local_app.routes if isinstance(r,APIRoute) and r.path not in ("/","/v1/health","/v1/review/{truth_id}")]
+routes=[r for r in local_app.routes if isinstance(r,APIRoute) and r.path not in ("/","/v1/health","/v1/review/{truth_id}") and not r.path.startswith("/v1/studio/")]
 app.include_router(APIRouter(routes=routes))
+app.include_router(studio_router)
 
 @app.get("/",response_class=HTMLResponse,include_in_schema=False)
 def home():return (ROOT/"studio.html").read_text(encoding="utf-8")
