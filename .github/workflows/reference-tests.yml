@@ -2,6 +2,7 @@ name: Synthetic reference tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -14,5 +15,25 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
+      - run: python -m performance.validate_manifest
       - run: node --check reference_implementation/studio.js
       - run: python -m pytest -q
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m performance.benchmarks --aircraft 12 --jobs 500
+      - run: bash performance/run_http.sh
+      - run: python -m performance.benchmarks --aircraft 50 --jobs 3000 --out build_state/performance/scale.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-performance
+          path: build_state/performance/
+          retention-days: 7

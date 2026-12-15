@@ -17,3 +17,6 @@ Run targeted tests and record exact commands, outputs, source/evidence reference
 
 ## Expanded Studio acceptance requirements
 Read STUDIO_ACCEPTANCE.md and docs/studio-v1.md in addition to the manifest. Run the full expanded Studio (app.py), inspect all twelve modules and exercise example REST/MCP consumers. Maintain an explicit implementation matrix for every module. The public example is synthetic only; do not treat its contract values, filenames, or data definitions as enterprise evidence.
+
+## Mandatory performance and GitLab requirements
+The build has 26 phases, in dependency order rather than filename order. Read PERFORMANCE_ACCEPTANCE.md and GITLAB_RELEASE_ACCEPTANCE.md upfront; apply during phases 15–22 and run formal gates in 24/25 before Phase 23. Root .gitlab-ci.yml is executable reference CI, not evidence of an actual internal run.

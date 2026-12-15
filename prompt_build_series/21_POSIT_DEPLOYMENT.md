@@ -17,3 +17,6 @@ Run targeted tests and record exact commands, outputs, source/evidence reference
 
 ## Expanded Studio acceptance requirements
 Keep Vercel synthetic demo distinct from internal production. Prove deployed REST/MCP transport using independent client under approved identity and staging; validate secure secrets, persistent database, and source permissions. Do not put any production content into public Vercel.
+
+## Mandatory performance and GitLab requirements
+Use root .gitlab-ci.yml, .gitlab/ci/ and deployment/posit/ templates. Validate actual protected runner/environment configuration; prepare minimal checksum-verified bundles, warm processes, connection pools and isolated refresh/compute workers. Do not enable production until Phase 25 release gates are implemented and tested.

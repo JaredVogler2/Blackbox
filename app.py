@@ -16,7 +16,7 @@ _demo_db=seed(Path(_fixture.name)/"demo.sqlite",aircraft=12,jobs=500)
 os.environ["BLACKBOX_DB"]=str(_demo_db)
 ROOT=Path(__file__).parent/"reference_implementation"
 
-app=FastAPI(title="BlackBox | Intelligence Studio",version="1.0.0",description="Synthetic-only read-only data; browser-local candidate reviews. Shared REST and MCP engine.")
+app=FastAPI(title="BlackBox | Intelligence Studio",version="1.1.0",description="Synthetic-only read-only data; browser-local candidate reviews. Shared REST and MCP engine.")
 routes=[r for r in local_app.routes if isinstance(r,APIRoute) and r.path not in ("/","/v1/health","/v1/review/{truth_id}") and not r.path.startswith("/v1/studio/")]
 app.include_router(APIRouter(routes=routes))
 app.include_router(studio_router)
@@ -34,3 +34,6 @@ def css():return FileResponse(ROOT/"studio.css",media_type="text/css")
 def health():return {"status":"ok","mode":"hosted-synthetic-only","aircraft":12,"jobs":6000,"review_persistence":"browser-local","enterprise_connected":False,"mcp_path":"/mcp","acp":"local client only; hosted trace simulation"}
 
 app.router.routes.append(Route("/mcp",endpoint=HostedMCP(),methods=["POST","GET","DELETE"]))
+
+from reference_implementation.performance import install_http_observability
+install_http_observability(app)

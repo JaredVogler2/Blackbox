@@ -1,0 +1,25 @@
+# Synthetic validation runs without deployment credentials. Internal release is opt-in.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+stages: [validate, test, performance, package, staging, staging_verify, production, production_verify]
+include:
+  - local: '/.gitlab/ci/reference.yml'
+  - local: '/.gitlab/ci/posit.yml'
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUNBUFFERED: "1"
+  BLACKBOX_ENABLE_INTERNAL_DEPLOYMENTS: "false"
+  BLACKBOX_RUN_SCALE_BENCHMARK: "false"
+default:
+  image: python:3.11-slim
+  interruptible: true
+  cache:
+    key:
+      files: [requirements.txt]
+    paths: [.cache/pip/]

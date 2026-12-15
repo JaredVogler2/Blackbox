@@ -1,6 +1,6 @@
 # BLACKBOX — manufacturing intelligence reference
 
-A runnable **synthetic-only** Python reference and 24-phase Kiro build playbook. **[Launch the expanded Intelligence Studio](https://blackbox-roan-zeta.vercel.app)** or read [Studio v1 scope and walkthrough](docs/studio-v1.md). All aircraft, jobs, labor, parts, mechanics, queries and business definitions in the demo are fictional. No enterprise systems are connected. This public repository is a template, not a production deployment.
+A runnable **synthetic-only** Python reference and 26-phase Kiro build playbook. **[Launch the expanded Intelligence Studio](https://blackbox-roan-zeta.vercel.app)** or read [Studio v1 scope and walkthrough](docs/studio-v1.md). All aircraft, jobs, labor, parts, mechanics, queries and business definitions in the demo are fictional. No enterprise systems are connected. This public repository is a template, not a production deployment.
 
 ## Run locally
 Requires Python 3.11+.
@@ -41,3 +41,6 @@ Reference DB + SQL evidence → shared typed semantic engine → REST/OpenAPI + 
 - [Reference walkthrough](docs/reference-walkthrough.md)
 
 The reference includes an optional BYOK intent planner, actual MCP transport, development blueprint generator and a labeled ACP simulation plus local ACP example. No enterprise authentication, production persistence, full automated LLM SQL/context extraction, autonomous Kiro execution or verified enterprise ACP bridge is claimed. Those remain internal build phases. Follow the expanded [Studio acceptance matrix](prompt_build_series/STUDIO_ACCEPTANCE.md).
+
+## Performance and internal GitLab release
+See [performance engineering](docs/performance.md), [GitLab CI](.gitlab-ci.yml), [Posit release workflow](deployment/posit/README.md), [Phase 24](prompt_build_series/24_PERFORMANCE.md), [Phase 25](prompt_build_series/25_GITLAB_CICD.md). Follow manifest v3: phase 23 is final audit after 24 and 25. Internal deployment is disabled by default; no real release spec or credentials are present.

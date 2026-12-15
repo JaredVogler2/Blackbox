@@ -1,6 +1,10 @@
 """Expanded public demo API. No real enterprise access."""
 from pathlib import Path
 import json
+import time
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from . import performance
 from typing import Literal
 from fastapi import APIRouter, HTTPException, Header
 from pydantic import BaseModel, Field, ConfigDict
@@ -46,11 +50,43 @@ def tool(req:ToolCall):return checked(studio.call_tool,req.name,req.arguments)
 def blueprint(req:Blueprint):return checked(studio.blueprint,req.question)
 @router.post("/ask")
 def ask(req:Ask,x_demo_api_key:str|None=Header(default=None)):
+    start=time.perf_counter()
     plan=studio.route(req.question) if req.provider=="deterministic" else checked(llm_plan.plan,req.question,req.provider,req.model,x_demo_api_key)
-    # A provider proposes an allowlisted plan. The same deterministic engine computes answers.
-    return checked(studio.execute_plan,plan,req.provider)
+    planned=time.perf_counter()
+    # Explicit provider selection is honored; default deterministic mode has no model calls.
+    result=checked(studio.execute_plan,plan,req.provider)
+    done=time.perf_counter()
+    result["timing_ms"]={"intent":round((planned-start)*1000,3),"execution_and_answer":round((done-planned)*1000,3),"total":round((done-start)*1000,3)}
+    return result
 @router.get("/build")
 def build():
     p=Path(__file__).resolve().parents[1]/"prompt_build_series"/"manifest.json"
     m=json.loads(p.read_text())
     return {"phases":m["phases"],"mode":"reference playbook; no internal execution yet","reference_status":"implemented synthetic vertical slice; see CI and docs","production_status":"not connected; all enterprise phases pending"}
+
+class BatchItem(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    metric:str=Field(max_length=200)
+    grain:str="aircraft"
+    filters:dict[str,str|int]=Field(default_factory=dict)
+    limit:int=Field(default=100,ge=1,le=1000)
+class Batch(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    operations:list[BatchItem]=Field(min_length=1,max_length=8)
+
+# Reuse a bounded global executor instead of creating a thread pool per request.
+_BATCH_POOL=ThreadPoolExecutor(max_workers=4,thread_name_prefix="blackbox-batch")
+_BATCH_SLOTS=threading.BoundedSemaphore(2)
+@router.post("/batch")
+def batch(req:Batch):
+    def execute(item):
+        try:return {"ok":True,"result":studio.engine.semantic(**item.model_dump())}
+        except (ValueError,performance.QueryBudgetExceeded) as e:return {"ok":False,"error":str(e)}
+    # This endpoint is for independent queries against the static demo fixture;
+    # production requires one pinned consistent snapshot and a request admission budget.
+    if not _BATCH_SLOTS.acquire(blocking=False):raise performance.QueryBudgetExceeded("Batch concurrency budget exceeded")
+    try:return {"results":list(_BATCH_POOL.map(execute,req.operations)),"synthetic":True}
+    finally:_BATCH_SLOTS.release()
+
+@router.get("/performance")
+def performance_info():return performance.info()

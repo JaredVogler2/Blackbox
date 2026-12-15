@@ -17,3 +17,6 @@ Run targeted tests and record exact commands, outputs, source/evidence reference
 
 ## Expanded Studio acceptance requirements
 Use STUDIO_ACCEPTANCE.md as a mandatory release checklist. Include live screenshots, recorded actual REST/MCP parity, LLM evaluation on approved test prompts, ACP feasibility evidence, review/audit gates, performance and operational ownership. Do not report production readiness if any essential gate remains unverified.
+
+## Mandatory performance and GitLab requirements
+Final audit follows 24/25. Require measured latency and regression evidence, CI Lint and actual internal pipeline, staging tests, approvals and rollback rehearsal. Report blockers rather than claiming deployment readiness.

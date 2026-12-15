@@ -70,3 +70,6 @@ def review(truth_id:str,req:Review):
 # Expanded Studio endpoints use the same local database.
 from .studio_api import router as studio_router
 app.include_router(studio_router)
+
+from .performance import install_http_observability
+install_http_observability(app)

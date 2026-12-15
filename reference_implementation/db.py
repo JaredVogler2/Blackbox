@@ -3,6 +3,7 @@ import argparse
 import os
 import random
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 def db_path():
@@ -25,9 +26,10 @@ def seed(path, aircraft=10, jobs=100):
         raise ValueError("aircraft 1..100; jobs 2..10000")
     path.parent.mkdir(parents=True, exist_ok=True)
     rng = random.Random(42)
-    with sqlite3.connect(path) as c:
+    with closing(sqlite3.connect(path)) as c, c:
         c.executescript("""
         PRAGMA foreign_keys=ON;
+        CREATE TABLE fixture_info(snapshot TEXT PRIMARY KEY);
         CREATE TABLE aircraft(id TEXT PRIMARY KEY, program TEXT NOT NULL);
         CREATE TABLE job(id TEXT PRIMARY KEY, aircraft_id TEXT NOT NULL REFERENCES aircraft(id), position INTEGER NOT NULL, team TEXT NOT NULL, status TEXT NOT NULL, planned REAL NOT NULL, cert TEXT NOT NULL);
         CREATE TABLE labor(id INTEGER PRIMARY KEY, job_id TEXT NOT NULL REFERENCES job(id), charge TEXT NOT NULL, hours REAL NOT NULL, day TEXT NOT NULL);
@@ -37,12 +39,19 @@ def seed(path, aircraft=10, jobs=100):
         CREATE TABLE review(truth_id TEXT PRIMARY KEY, revision INTEGER NOT NULL, decision TEXT NOT NULL, note TEXT NOT NULL);
         CREATE TABLE review_event(id INTEGER PRIMARY KEY, truth_id TEXT NOT NULL, revision INTEGER NOT NULL, decision TEXT NOT NULL, note TEXT NOT NULL, at TEXT DEFAULT CURRENT_TIMESTAMP);
         CREATE INDEX job_aircraft ON job(aircraft_id);
+        CREATE INDEX job_aircraft_status ON job(aircraft_id,status);
+        CREATE INDEX job_status_cert ON job(status,cert);
+        CREATE INDEX job_team ON job(team);
+        CREATE INDEX job_position ON job(position);
+        CREATE INDEX labor_charge_job ON labor(charge,job_id);
+        CREATE INDEX part_late_job ON part(job_id) WHERE eta_day>required_day;
         CREATE INDEX labor_job ON labor(job_id);
         CREATE INDEX part_job ON part(job_id);
         CREATE INDEX dependency_reverse ON dependency(successor);
         CREATE INDEX job_cert ON job(cert);
         CREATE INDEX mechanic_cert ON mechanic(cert);
         """)
+        c.execute("INSERT INTO fixture_info VALUES(?)",(f"synthetic-v2-seed42-{aircraft}x{jobs}",))
         for a in range(1, aircraft+1):
             aid=f"SIM-{a:03}"
             c.execute("INSERT INTO aircraft VALUES(?,?)",(aid,"DEMO"))
@@ -59,6 +68,7 @@ def seed(path, aircraft=10, jobs=100):
         c.executemany("INSERT INTO mechanic VALUES(?,?,?,?)",[(f"M{i:04}",f"T{i%8}",f"C{i%12:02}",int(i%5!=0)) for i in range(120)])
         from .studio_data import extend_fixture
         extend_fixture(c)
+        c.execute('ANALYZE')
     return path
 
 if __name__=="__main__":

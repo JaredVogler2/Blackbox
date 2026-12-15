@@ -17,3 +17,6 @@ Run targeted tests and record exact commands, outputs, source/evidence reference
 
 ## Expanded Studio acceptance requirements
 Require typed consumer SDK, query execution metadata including truth version and snapshot, explicit non-additive measures, unknown/unsupported scopes, bounded cross-domain analysis and same-snapshot parity across all callers. The Studio API console must invoke this actual engine.
+
+## Mandatory performance and GitLab requirements
+Implement PERFORMANCE_ACCEPTANCE.md: canonical versioned scoped caches, authorization before lookup, optimized source pushdown, bounded DB pools and statement deadlines, exact materialized aggregates, freshness, independent query batches and telemetry. Measure cached and uncached latency; never weaken correctness.

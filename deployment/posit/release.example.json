@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "services": [
+    {
+      "name": "api",
+      "entrypoint": "api:app",
+      "files": {
+        "production/release/api/api.py": "api.py",
+        "production/release/api/requirements.txt": "requirements.txt"
+      }
+    },
+    {
+      "name": "mcp",
+      "entrypoint": "mcp_server:app",
+      "files": {
+        "production/release/mcp/mcp_server.py": "mcp_server.py",
+        "production/release/mcp/requirements.txt": "requirements.txt"
+      }
+    }
+  ],
+  "note": "Example only. Replace files with reviewed internal production bundle files and shared modules. Never include source query/reference dumps, credentials or context. Commit as release.json only to approved internal GitLab."
+}

@@ -1,0 +1,68 @@
+# Inactive on public GitHub and on normal GitLab branch/MR runs.
+# Protect default branch, runners, environments, credentials and approval settings.
+.internal_release:
+  rules:
+    - if: '$BLACKBOX_ENABLE_INTERNAL_DEPLOYMENTS == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+  interruptible: false
+package:internal:
+  extends: .internal_release
+  stage: package
+  image: $POSIT_RUNNER_IMAGE
+  cache: []
+  # Do not use needs here: all previous-stage required validations must pass.
+  dependencies: []
+  script:
+    - python deployment/posit/release.py package
+  artifacts:
+    expire_in: 1 day
+    paths: [dist/posit/]
+# Use a preapproved internal runner image containing rsconnect-python, pinned
+# dependencies, httpx and the MCP SDK. Set POSIT_RUNNER_IMAGE on the internal project.
+.posit_runtime:
+  extends: .internal_release
+  image: $POSIT_RUNNER_IMAGE
+  cache: []
+  before_script:
+    - python deployment/posit/release.py verify
+deploy:staging:
+  extends: .posit_runtime
+  stage: staging
+  dependencies: ["package:internal"]
+  environment:
+    name: staging
+  resource_group: blackbox-staging
+  when: manual
+  allow_failure: false
+  script:
+    - python deployment/posit/release.py deploy
+verify:staging:
+  extends: .posit_runtime
+  stage: staging_verify
+  dependencies: ["package:internal"]
+  environment:
+    name: staging
+    action: verify
+  script:
+    - python deployment/posit/release.py smoke
+    - test -f production/release/verify_staging.py
+    - python production/release/verify_staging.py
+deploy:production:
+  extends: .posit_runtime
+  stage: production
+  dependencies: ["package:internal"]
+  environment:
+    name: production
+  resource_group: blackbox-production
+  when: manual
+  allow_failure: false
+  script:
+    - python deployment/posit/release.py deploy
+verify:production:
+  extends: .posit_runtime
+  stage: production_verify
+  dependencies: ["package:internal"]
+  environment:
+    name: production
+    action: verify
+  script:
+    - python deployment/posit/release.py smoke

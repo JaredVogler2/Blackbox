@@ -17,3 +17,6 @@ Run targeted tests and record exact commands, outputs, source/evidence reference
 
 ## Expanded Studio acceptance requirements
 Preserve separate graph types. Implement visual node filtering, drilldown, bounded operational traversal, contract-to-source and contract-to-consumer lineage, with actual service-backed graph data. Support impact assessment when contracts or sources change.
+
+## Mandatory performance and GitLab requirements
+Profile indexed adjacency, batched reads and bounded traversal vs source aggregation at 150k jobs / 50 aircraft and representative edges. Cap nodes, edges, time and memory. No global traversal for routine questions.

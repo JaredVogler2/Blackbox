@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "mode": "draft-first",
   "phases": [
     {
@@ -231,11 +231,40 @@
       "depends_on": [
         "20",
         "21",
+        "22",
+        "24",
+        "25"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "24",
+      "file": "24_PERFORMANCE.md",
+      "title": "Performance engineering and latency budgets",
+      "depends_on": [
+        "15",
+        "16",
+        "18",
+        "19",
+        "21",
         "22"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "25",
+      "file": "25_GITLAB_CICD.md",
+      "title": "GitLab CI/CD and protected release governance",
+      "depends_on": [
+        "20",
+        "21",
+        "24"
       ],
       "initial_status": "pending"
     }
   ],
   "acceptance_appendix": "STUDIO_ACCEPTANCE.md",
-  "reference_walkthrough": "../docs/studio-v1.md"
+  "reference_walkthrough": "../docs/studio-v1.md",
+  "performance_appendix": "PERFORMANCE_ACCEPTANCE.md",
+  "gitlab_appendix": "GITLAB_RELEASE_ACCEPTANCE.md"
 }

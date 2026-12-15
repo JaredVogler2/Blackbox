@@ -17,3 +17,6 @@ Run targeted tests and record exact commands, outputs, source/evidence reference
 
 ## Expanded Studio acceptance requirements
 Implement a NEO-style agent using authorized LLM planning, contract discovery and structured allowlisted operations. Support multi-step questions, tool execution traces (not hidden reasoning), citations/evidence, clarification, and conversational scope. Demonstrate independent coding agents discovering and using BlackBox, not just chatbot responses. Use the local ACP example only after compatibility verification; separately prove enterprise sign-in/session isolation/permissions if hosted. A simulation is not ACP verification.
+
+## Mandatory performance and GitLab requirements
+Use deterministic known-intent routing without LLM/ACP, bounded LLM planning for unfamiliar supported requests and deep ACP only for complex investigations. Measure first useful response, end-to-end latency, cache hit/miss, parallel operations, provider failures and cancellation.

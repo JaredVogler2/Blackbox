@@ -25,3 +25,6 @@ Provide a responsive, light, intuitive application with real service calls, sear
 
 ## Scale
 Benchmark realistic authorized workloads separately from reference seed defaults, including approximately 150,000 active jobs and millions of relationships where applicable; report p50/p95, memory, hardware and limits. Do not claim performance or delivery-risk forecasts from toy heuristics. Use indexed/optimized graph and aggregation algorithms when measurements justify them.
+
+## Performance and release gates
+Read PERFORMANCE_ACCEPTANCE.md and GITLAB_RELEASE_ACCEPTANCE.md. Build Monitor must expose measured performance, cache/freshness, actual pipeline evidence, invalidation and release approvals, clearly distinguishing synthetic and production measurements. Final audit requires phases 24 and 25.

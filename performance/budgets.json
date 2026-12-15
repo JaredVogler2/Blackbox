@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "units": "milliseconds",
+  "reference": {
+    "min_samples": 30,
+    "max_error_rate": 0,
+    "p95_ms": {
+      "truth_definition": 50,
+      "intent_warm": 50,
+      "semantic_cached": 200,
+      "semantic_uncached": 1000,
+      "semantic_materialized": 200,
+      "graph_uncached": 2000,
+      "cross_domain": 5000,
+      "neo_deterministic": 3000,
+      "http_semantic": 1000,
+      "http_neo": 3000
+    }
+  },
+  "enterprise": {
+    "p95_ms": {
+      "truth_definition": 50,
+      "api_catalog": 100,
+      "semantic_cached": 200,
+      "semantic_uncached": 1000,
+      "graph_bounded": 2000,
+      "cross_domain": 5000,
+      "neo_routine_end_to_end": 3000,
+      "neo_llm_assisted_end_to_end": 8000
+    },
+    "concurrency": [
+      1,
+      10,
+      25,
+      50
+    ],
+    "active_jobs": 150000,
+    "aircraft": 50,
+    "notes": "Proposed SLOs; validate on representative internal data/network/auth/provider and workload before adopting. Deep investigations use bounded asynchronous jobs. Report p50/p95/p99, time to first useful token, queue wait, throughput, errors, memory and freshness."
+  }
+}

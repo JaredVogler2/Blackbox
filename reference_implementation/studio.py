@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from . import engine
 from .db import connect
+from .performance import read_session, INTENT_CACHE, SCOPE, fingerprint
 from .discover import inventory
 
 ROOT=Path(__file__).parent
@@ -60,7 +61,7 @@ def search_truths(query=""):
     return [t for t in engine.catalog() if all(w in re.sub(r"[^a-z0-9]+"," ",(" ".join([t["id"],t["definition"],*t.get("aliases",[])])).lower()) for w in words)]
 
 def sources():
-    with closing(connect()) as c:
+    with read_session() as c:
         result=[]
         for table,(domain,grain,key) in TABLES.items():
             cols=[{"name":r["name"],"type":r["type"],"required":bool(r["notnull"] or r["pk"]),"primary_key":bool(r["pk"])} for r in c.execute("PRAGMA table_info("+table+")")]
@@ -82,7 +83,7 @@ def sql_catalog():
 
 def conflicts():
     # Fixed trusted demo comparisons, not execution of harvested SQL.
-    with closing(connect()) as c:
+    with read_session() as c:
         scalar=lambda sql:c.execute(sql).fetchone()[0] or 0
         rework=scalar("SELECT SUM(hours) FROM labor WHERE charge='REWORK'")
         open_rework=scalar("SELECT SUM(l.hours) FROM labor l JOIN job j ON j.id=l.job_id WHERE l.charge='REWORK' AND j.status='open'")
@@ -121,7 +122,7 @@ def lineage(truth_id):
     return {"nodes":nodes,"edges":edges,"truth":t,"synthetic":True,"note":"Consumers are supported integration paths, not evidence of real usage."}
 
 def job_context(job_id):
-    with closing(connect()) as c:
+    with read_session() as c:
         j=c.execute("SELECT j.*,s.planned_day,s.forecast_day,s.actual_day,w.work_type,w.area,r.mechanics_required,r.tool FROM job j JOIN schedule s ON s.job_id=j.id JOIN work_order w ON w.job_id=j.id JOIN resource_requirement r ON r.job_id=j.id WHERE j.id=?",(job_id,)).fetchone()
         if j is None: raise ValueError("unknown job")
         parts=[dict(r) for r in c.execute("SELECT p.*,o.supplier,o.quantity FROM part p JOIN order_detail o ON o.part_id=p.id WHERE p.job_id=?",(job_id,))]
@@ -131,7 +132,7 @@ def job_context(job_id):
 
 def exposure():
     # Scarcity rule is illustrative, not a certified capacity/schedule model.
-    with closing(connect()) as c:
+    with read_session() as c:
         rows=[dict(r) for r in c.execute("""
         WITH supply AS (SELECT cert,SUM(available) n FROM mechanic GROUP BY cert),
         demand AS (SELECT cert,COUNT(*) n FROM job WHERE status='open' GROUP BY cert),
@@ -163,6 +164,13 @@ def blueprint(question):
     return {"status":"ready_demo","intent":question,"operation":op,"mcp":{"name":tool,"arguments":plan["arguments"]},"acceptance":["Use the shared operation","Enforce scope and limits","Verify results against fixtures","Document analytical assumptions"]}
 
 def route(question):
+    # No raw question in cache keys or stats. Cache only deterministic plans in
+    # the public synthetic scope; never provider keys, responses or conversations.
+    normalized=" ".join(question.lower().strip().split())
+    key=(SCOPE,engine.CONTRACT_FINGERPRINT,"intent-v2",fingerprint(normalized))
+    return INTENT_CACHE.run(key,lambda:_route(normalized))
+
+def _route(question):
     q=question.lower().strip();q=re.sub(r"[^a-z0-9 ._-]"," ",q)
     job=re.search(r"sim-\d{3}-j\d{5}",q)
     if job and any(w in q for w in ("downstream","impact","successor","dependen")):
