@@ -1,0 +1,5 @@
+# Hosted synthetic sandbox
+
+Vercel detects the root app.py FastAPI entry point. It imports the existing reference API and reuses its shared semantic engine, generating a deterministic 10-aircraft/1,000-job fixture in a private temporary directory on each worker. The hosted variant omits server-side review writes; notes and decisions are saved in the current browser's localStorage. No credentials, internal SQL, or enterprise connectivity are required or allowed. Browser-local notes are not synchronized across devices. The existing local app and MCP server remain unchanged; the hosted deployment exposes the REST and OpenAPI interfaces, not the MCP transport or ACP runtime.
+
+To reproduce locally: install requirements.txt and run `python -m uvicorn app:app --host 127.0.0.1 --port 8000`. Open /, /docs, /v1/health. CI includes hosted and local tests. Never use this public unauthenticated sandbox for real data. For the real internal deployment follow deployment/README.md and the build playbook.
