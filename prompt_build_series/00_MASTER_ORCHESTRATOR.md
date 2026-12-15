@@ -1,0 +1,16 @@
+# Phase 00 — Autonomous orchestration
+
+## Required inputs
+Read AGENTS.md and applicable Kiro steering. Inspect the reference implementation and relevant prior phase artifacts recorded in build_state/manifest.json. Use authorized context files, root SQL_reference/ and available MCP connections where relevant; inventory gaps instead of inventing evidence.
+
+## Execute
+Read AGENTS.md, all applicable steering, the reference implementation, this entire phase series and the build manifest. Run the reference tests first; record environment differences. Treat the reference as an executable pattern, never a source of real definitions. Create a persistent dependency-aware phase runner/status ledger; split work into bounded batches with checkpoints. Use approved MCP tools for discovery; ask only for mandatory authorization or unresolved decisions that block safe progress. Continue independent work and enqueue conflicts.
+
+## Required deliverables
+A phase ledger with statuses pending/running/passed/blocked, inputs, evidence hashes, tool observations, commits, tests, next action and blockers. Produce a plan mapping phases to packages and interfaces.
+
+## Acceptance gate
+Resume from a saved checkpoint without repeating completed unchanged work; simulate one blocked phase and show independent phases can progress; no real data in public GitHub.
+
+## Completion protocol
+Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.

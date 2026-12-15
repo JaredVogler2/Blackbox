@@ -1,0 +1,2 @@
+# BlackBox requirements
+R1 preserve provenance and authorized evidence; R2 incremental SQL/context/MCP discovery; R3 distinguish candidate and published truths; R4 shared semantic execution engine; R5 graph and lineage; R6 REST/OpenAPI and MCP parity; R7 review workflow and immutable evidence; R8 deployment readiness; R9 deny unauthorized access; R10 no public enterprise content. Each requirement maps to phase manifest and must have acceptance evidence.

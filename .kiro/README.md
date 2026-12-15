@@ -1,0 +1,3 @@
+# Kiro configuration
+Read AGENTS.md and steering/blackbox.md. The optional agent profile loads workspace steering and existing MCP configuration; no tool permission is pre-approved. Check installed Kiro version and organization rules before selecting it. The hook is an opt-in example, not active by default; verify installed hook schema and review commands before copying. Do not overwrite existing global/project settings, sync protected context to personal cloud, or change organizational permission defaults.
+Official docs: https://kiro.dev/docs/steering/ ; https://kiro.dev/docs/custom-agents/ ; https://kiro.dev/docs/cli/acp/ .

@@ -1,0 +1,2 @@
+# Optional hooks
+After verifying installed Kiro hook schema, create an approved session-start hook to show local build checkpoint, and a post-change hook to run targeted synthetic tests. Avoid auto-running discovered SQL, remote publishing or deployment. A sample CLI V3 profile hook shape is in deployment/hook.example.json; it is intentionally inactive until reviewed.

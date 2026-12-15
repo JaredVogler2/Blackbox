@@ -1,0 +1,10 @@
+{
+  "name": "blackbox-builder",
+  "description": "Draft-first BlackBox knowledge engineering and application development",
+  "prompt": "Follow AGENTS.md and prompt_build_series/manifest.json. Discover authorized SQL_reference, context and MCP metadata; build and test independently, queue business ambiguities, never publish or deploy without approval. Respect all organization permissions.",
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md"
+  ],
+  "includeMcpJson": true
+}

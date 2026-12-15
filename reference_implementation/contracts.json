@@ -1,0 +1,129 @@
+[
+  {
+    "id": "labor.actual_hours",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum recorded synthetic labor events in hours.",
+    "source": "labor",
+    "measure": "SUM(l.hours)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "charge",
+      "status"
+    ],
+    "evidence": [
+      "labor_all.sql"
+    ],
+    "unit": "hours"
+  },
+  {
+    "id": "labor.rework.actual_hours",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum hours of synthetic labor events labeled REWORK; includes all job statuses.",
+    "source": "labor",
+    "measure": "SUM(l.hours)",
+    "predicate": "l.charge = 'REWORK'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status"
+    ],
+    "evidence": [
+      "labor_rework.sql"
+    ],
+    "unit": "hours"
+  },
+  {
+    "id": "labor.planned_hours",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum planned job hours at one row per job; never join to labor or part events.",
+    "source": "job",
+    "measure": "SUM(j.planned)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status"
+    ],
+    "evidence": [
+      "planned.sql"
+    ],
+    "unit": "hours"
+  },
+  {
+    "id": "material.late_parts",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count synthetic part demand rows with ETA day later than required day.",
+    "source": "part",
+    "measure": "COUNT(*)",
+    "predicate": "p.eta_day > p.required_day",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status"
+    ],
+    "evidence": [
+      "late_parts.sql"
+    ],
+    "unit": "part demands"
+  },
+  {
+    "id": "labor.rework.open_only",
+    "version": "0.1.0",
+    "status": "candidate",
+    "definition": "Alternative rework metric restricted to open jobs; not interchangeable with all-status rework.",
+    "source": "labor",
+    "measure": "SUM(l.hours)",
+    "predicate": "l.charge = 'REWORK' AND j.status = 'open'",
+    "grains": [
+      "job",
+      "aircraft"
+    ],
+    "filters": [
+      "aircraft",
+      "status"
+    ],
+    "evidence": [
+      "rework_open.sql",
+      "labor_rework.sql"
+    ],
+    "unit": "hours"
+  }
+]

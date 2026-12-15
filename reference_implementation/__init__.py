@@ -1,0 +1,1 @@
+"""Synthetic BlackBox reference package."""

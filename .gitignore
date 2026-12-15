@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.sqlite*
+.env*
+!.env.example
+SQL_reference/*
+!SQL_reference/README.md
+context/*
+!context/README.md
+production/*
+!production/README.md
+review_queue/
+build_state/
+.kiro/settings/mcp.json

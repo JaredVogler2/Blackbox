@@ -1,0 +1,2 @@
+# Internal implementation destination
+Kiro builds actual production adapters, source/query/API catalogs, ontology, truth contracts, semantic APIs, MCP, graphs, reviewer UI, tests and deployment manifests here in the approved internal workspace. The reference implementation must remain independent. This public template ignores production output; configure an approved internal GitLab tracking policy after removing public remotes. Do not put real enterprise material here on GitHub.

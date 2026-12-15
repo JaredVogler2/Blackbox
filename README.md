@@ -1,3 +1,43 @@
-# Project BlackBox
+# BLACKBOX — manufacturing intelligence reference
 
-Synthetic reference implementation and internal build playbook. No enterprise data belongs in this public repository.
+A runnable **synthetic-only** Python reference and 24-phase Kiro build playbook. All aircraft, jobs, labor, parts, mechanics, queries and business definitions in the demo are fictional. No enterprise systems are connected. This public repository is a template, not a production deployment.
+
+## Run locally
+Requires Python 3.11+.
+```bash
+python -m venv .venv
+# activate your environment, then:
+python -m pip install -r requirements.txt
+python -m reference_implementation.db
+python -m pytest -q
+python -m uvicorn reference_implementation.api:app --host 127.0.0.1 --port 8000
+```
+Open http://127.0.0.1:8000/ for Truth Studio or http://127.0.0.1:8000/docs for OpenAPI. Use localhost only; the demo is intentionally unauthenticated. For a fresh database use a different --db path and set BLACKBOX_DB to the same path for API and MCP.
+
+### MCP and ingestion
+```bash
+python -m reference_implementation.mcp_server
+# OR start Streamable HTTP on localhost:
+python -m uvicorn reference_implementation.mcp_server:app --host 127.0.0.1 --port 8001
+# MCP URL http://127.0.0.1:8001/mcp
+python -m reference_implementation.discover reference_implementation/example_sql --out build_state/demo_sql.json
+```
+The MCP and REST interfaces share the exact same semantic engine. Discovery only parses SQL, it never executes it. The review UI saves candidate decisions, not publication. The reference has five example contracts (four executable, one deliberately conflicting candidate), six SQL fixtures, bounded dependency traversal, conventional aircraft/certification endpoints and a deterministic generator (default 10 aircraft × 100 jobs). Generate 45,000 jobs with --aircraft 10 --jobs 4500 --db large-demo.sqlite; that is a configurable workload, not a performance guarantee.
+
+## Bring into approved internal Kiro
+1. Copy the synthetic reference to your authorized internal GitLab workspace. Remove public remotes and configure organization-approved git policies. Never place actual data in this public repo.
+2. Add approved existing SQL files recursively under root SQL_reference/. Add supplemental business context under context/ and retain applicable organization/project Kiro steering files. Configure existing authorized MCPs using local approved settings, not committed secrets.
+3. Start a trusted workspace in the approved Kiro environment. Open prompt_build_series/00_MASTER_ORCHESTRATOR.md and tell Kiro: "Execute the BlackBox phase manifest autonomously in dependency order. Build production/ from authorized evidence. Run the reference tests first, maintain checkpoints, generate candidate contracts/APIs/MCP, and queue unresolved conflicts for me. Do not publish or deploy without approval."
+4. Review proposed business truths in the generated review interface. Corrections must produce versioned diffs and retesting; published truth is a separate controlled release.
+
+## Architecture
+Reference DB + SQL evidence → shared typed semantic engine → REST/OpenAPI + Truth MCP → consumer apps. Candidate registry/review is distinct from execution. Production extends this with context ingestion, validated ontology and relationship contracts, independent runtime connectors, lineage graph, access enforcement, incremental indexing and approved deployment.
+
+## Read more
+- [Build playbook](prompt_build_series/00_MASTER_ORCHESTRATOR.md) and [manifest](prompt_build_series/manifest.json)
+- [Architecture and scope](docs/architecture.md)
+- [Posit and ACP deployment plan](deployment/README.md)
+- [Kiro configuration](.kiro/README.md)
+- [Reference walkthrough](docs/reference-walkthrough.md)
+
+No claim is made that this demo has enterprise authentication, production persistence, full LLM semantic extraction, autonomous Kiro execution or an installed ACP bridge. Those are internal build phases. The initial demo is intentionally a small vertical slice to extend rather than a complete enterprise data catalog.

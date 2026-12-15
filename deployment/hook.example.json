@@ -1,0 +1,9 @@
+{
+  "name": "blackbox-reference-test",
+  "trigger": "PostToolUse",
+  "matcher": "^(fs_write|fs_append|str_replace)$",
+  "action": {
+    "type": "command",
+    "command": "python -m pytest -q tests/test_reference.py"
+  }
+}

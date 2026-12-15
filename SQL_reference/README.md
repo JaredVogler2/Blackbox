@@ -1,0 +1,2 @@
+# Authorized SQL input
+In the internal workspace only, place existing approved .sql files and subdirectories here. Preserve provenance and original contents. The public template intentionally contains no actual SQL references; fictional examples live under reference_implementation/example_sql/. Default gitignore excludes input content; use the approved internal retention/versioning policy rather than changing public repository exclusions. Never bypass access restrictions or copy credentials.

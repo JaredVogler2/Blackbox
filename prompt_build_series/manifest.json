@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "mode": "draft-first",
+  "phases": [
+    {
+      "id": "00",
+      "file": "00_MASTER_ORCHESTRATOR.md",
+      "title": "Autonomous orchestration",
+      "depends_on": [],
+      "initial_status": "pending"
+    },
+    {
+      "id": "01",
+      "file": "01_ENVIRONMENT_DISCOVERY.md",
+      "title": "Infrastructure and access inventory",
+      "depends_on": [
+        "00"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "02",
+      "file": "02_CONTEXT_INGESTION.md",
+      "title": "Context and evidence catalog",
+      "depends_on": [
+        "01"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "03",
+      "file": "03_SQL_DISCOVERY.md",
+      "title": "Harvest authorized SQL references",
+      "depends_on": [
+        "01"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "04",
+      "file": "04_MCP_DISCOVERY.md",
+      "title": "Discover tools and runtime contracts",
+      "depends_on": [
+        "01"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "05",
+      "file": "05_SOURCE_CATALOG.md",
+      "title": "Database, report and API inventory",
+      "depends_on": [
+        "01"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "06",
+      "file": "06_SQL_PARSING.md",
+      "title": "Deterministic SQL extraction",
+      "depends_on": [
+        "03",
+        "05"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "07",
+      "file": "07_GLOSSARY.md",
+      "title": "Business vocabulary normalization",
+      "depends_on": [
+        "02",
+        "06"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "08",
+      "file": "08_ONTOLOGY.md",
+      "title": "Manufacturing entity model",
+      "depends_on": [
+        "05",
+        "07"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "09",
+      "file": "09_RELATIONSHIPS.md",
+      "title": "Join and cardinality verification",
+      "depends_on": [
+        "06",
+        "08"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "10",
+      "file": "10_QUERY_CLUSTERING.md",
+      "title": "Intent and structural clustering",
+      "depends_on": [
+        "06",
+        "07",
+        "09"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "11",
+      "file": "11_CONFLICT_DETECTION.md",
+      "title": "Detect divergent definitions",
+      "depends_on": [
+        "10"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "12",
+      "file": "12_TRUTH_CONTRACTS.md",
+      "title": "Generate draft business contracts",
+      "depends_on": [
+        "11"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "13",
+      "file": "13_SOURCE_VALIDATION.md",
+      "title": "Technically verify candidates",
+      "depends_on": [
+        "12"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "14",
+      "file": "14_REGRESSION.md",
+      "title": "Reconciliation and golden tests",
+      "depends_on": [
+        "13"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "15",
+      "file": "15_SEMANTIC_ENGINE.md",
+      "title": "Reusable governed query execution",
+      "depends_on": [
+        "12",
+        "14"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "16",
+      "file": "16_DOMAIN_APIS.md",
+      "title": "Generate conventional and analytical APIs",
+      "depends_on": [
+        "15"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "17",
+      "file": "17_OPENAPI_CATALOG.md",
+      "title": "Publish machine-readable capability inventory",
+      "depends_on": [
+        "16"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "18",
+      "file": "18_TRUTH_MCP.md",
+      "title": "Build discoverable MCP service",
+      "depends_on": [
+        "15",
+        "17"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "19",
+      "file": "19_KNOWLEDGE_GRAPH.md",
+      "title": "Operational and lineage graphs",
+      "depends_on": [
+        "08",
+        "09",
+        "15"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "20",
+      "file": "20_REVIEW_UI.md",
+      "title": "Visual governance and correction workspace",
+      "depends_on": [
+        "12",
+        "14",
+        "17",
+        "19"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "21",
+      "file": "21_POSIT_DEPLOYMENT.md",
+      "title": "Approved deployment and runtime proof",
+      "depends_on": [
+        "01",
+        "17",
+        "18",
+        "20"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "22",
+      "file": "22_ACP_CONSUMERS.md",
+      "title": "Optional ACP and downstream integration",
+      "depends_on": [
+        "18",
+        "21"
+      ],
+      "initial_status": "pending"
+    },
+    {
+      "id": "23",
+      "file": "23_AUDIT_HANDOFF.md",
+      "title": "Final integrated test and operating model",
+      "depends_on": [
+        "20",
+        "21",
+        "22"
+      ],
+      "initial_status": "pending"
+    }
+  ]
+}

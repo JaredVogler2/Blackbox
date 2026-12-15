@@ -1,0 +1,2 @@
+# Authorized context input
+Add approved business terminology, definitions, report descriptions, data rules and steering references inside the internal workspace. Do not replace existing organizational steering. Keep restricted content within approved storage; record provenance, classification and versions. Default ignore excludes these files from the public template.
