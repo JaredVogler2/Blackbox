@@ -14,3 +14,6 @@ REST/MCP/local callers return equivalent results at identical snapshot and scope
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Require typed consumer SDK, query execution metadata including truth version and snapshot, explicit non-additive measures, unknown/unsupported scopes, bounded cross-domain analysis and same-snapshot parity across all callers. The Studio API console must invoke this actual engine.

@@ -1,6 +1,6 @@
 # BLACKBOX — manufacturing intelligence reference
 
-A runnable **synthetic-only** Python reference and 24-phase Kiro build playbook. All aircraft, jobs, labor, parts, mechanics, queries and business definitions in the demo are fictional. No enterprise systems are connected. This public repository is a template, not a production deployment.
+A runnable **synthetic-only** Python reference and 24-phase Kiro build playbook. **[Launch the expanded Intelligence Studio](https://blackbox-roan-zeta.vercel.app)** or read [Studio v1 scope and walkthrough](docs/studio-v1.md). All aircraft, jobs, labor, parts, mechanics, queries and business definitions in the demo are fictional. No enterprise systems are connected. This public repository is a template, not a production deployment.
 
 ## Run locally
 Requires Python 3.11+.
@@ -22,7 +22,7 @@ python -m uvicorn reference_implementation.mcp_server:app --host 127.0.0.1 --por
 # MCP URL http://127.0.0.1:8001/mcp
 python -m reference_implementation.discover reference_implementation/example_sql --out build_state/demo_sql.json
 ```
-The MCP and REST interfaces share the exact same semantic engine. Discovery only parses SQL, it never executes it. The review UI saves candidate decisions, not publication. The reference has five example contracts (four executable, one deliberately conflicting candidate), six SQL fixtures, bounded dependency traversal, conventional aircraft/certification endpoints and a deterministic generator (default 10 aircraft × 100 jobs). Generate 45,000 jobs with --aircraft 10 --jobs 4500 --db large-demo.sqlite; that is a configurable workload, not a performance guarantee.
+The MCP and REST interfaces share the exact same semantic engine. Discovery only parses SQL, it never executes it. The review UI saves candidate decisions, not publication. The expanded reference has 28 contracts (25 executable, three deliberately conflicting candidates), 28 SQL fixtures, 11 MCP tools, bounded dependency traversal, additional manufacturing domains and a deterministic generator (default local seed 10 aircraft × 100 jobs; full Studio 12 × 500). Use python -m uvicorn app:app --host 127.0.0.1 --port 8000 for the 12-module Studio. Recreate any older synthetic databases with a new path. Generate 45,000 jobs with --aircraft 10 --jobs 4500 --db large-demo.sqlite; that is a configurable workload, not a performance guarantee.
 
 ## Bring into approved internal Kiro
 1. Copy the synthetic reference to your authorized internal GitLab workspace. Remove public remotes and configure organization-approved git policies. Never place actual data in this public repo.
@@ -40,4 +40,4 @@ Reference DB + SQL evidence → shared typed semantic engine → REST/OpenAPI + 
 - [Kiro configuration](.kiro/README.md)
 - [Reference walkthrough](docs/reference-walkthrough.md)
 
-No claim is made that this demo has enterprise authentication, production persistence, full LLM semantic extraction, autonomous Kiro execution or an installed ACP bridge. Those are internal build phases. The initial demo is intentionally a small vertical slice to extend rather than a complete enterprise data catalog.
+The reference includes an optional BYOK intent planner, actual MCP transport, development blueprint generator and a labeled ACP simulation plus local ACP example. No enterprise authentication, production persistence, full automated LLM SQL/context extraction, autonomous Kiro execution or verified enterprise ACP bridge is claimed. Those remain internal build phases. Follow the expanded [Studio acceptance matrix](prompt_build_series/STUDIO_ACCEPTANCE.md).

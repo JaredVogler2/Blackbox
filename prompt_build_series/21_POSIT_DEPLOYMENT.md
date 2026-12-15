@@ -14,3 +14,6 @@ Verify API and MCP through approved staging identity, persistence across restart
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Keep Vercel synthetic demo distinct from internal production. Prove deployed REST/MCP transport using independent client under approved identity and staging; validate secure secrets, persistent database, and source permissions. Do not put any production content into public Vercel.

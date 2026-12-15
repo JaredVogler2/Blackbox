@@ -14,3 +14,6 @@ All required tests pass or explicit blockers recorded; evidence and release vers
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Use STUDIO_ACCEPTANCE.md as a mandatory release checklist. Include live screenshots, recorded actual REST/MCP parity, LLM evaluation on approved test prompts, ACP feasibility evidence, review/audit gates, performance and operational ownership. Do not report production readiness if any essential gate remains unverified.

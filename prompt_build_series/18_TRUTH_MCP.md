@@ -14,3 +14,6 @@ An independent client initializes/lists/calls tools, checks same result as REST,
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Use the reference actual SDK MCP server and independent client examples as a pattern. Verify initialize/list/call with a real client, runtime identity and permission controls. Provide a visual MCP Studio with schema, arguments, actual protocol request/result, and explicitly labeled REST fallback. Test protocol versions and serverless/Posit lifecycle as appropriate.

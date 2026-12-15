@@ -57,6 +57,8 @@ def seed(path, aircraft=10, jobs=100):
                     if p>=0:
                         c.execute("INSERT INTO dependency VALUES(?,?)",(f"{aid}-J{p:05}",jid))
         c.executemany("INSERT INTO mechanic VALUES(?,?,?,?)",[(f"M{i:04}",f"T{i%8}",f"C{i%12:02}",int(i%5!=0)) for i in range(120)])
+        from .studio_data import extend_fixture
+        extend_fixture(c)
     return path
 
 if __name__=="__main__":

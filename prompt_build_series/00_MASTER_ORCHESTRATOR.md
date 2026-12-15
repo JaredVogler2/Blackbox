@@ -14,3 +14,6 @@ Resume from a saved checkpoint without repeating completed unchanged work; simul
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Read STUDIO_ACCEPTANCE.md and docs/studio-v1.md in addition to the manifest. Run the full expanded Studio (app.py), inspect all twelve modules and exercise example REST/MCP consumers. Maintain an explicit implementation matrix for every module. The public example is synthetic only; do not treat its contract values, filenames, or data definitions as enterprise evidence.

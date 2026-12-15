@@ -14,3 +14,6 @@ Same scoped paraphrases resolve to same truth/version; user identity stays isola
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Implement a NEO-style agent using authorized LLM planning, contract discovery and structured allowlisted operations. Support multi-step questions, tool execution traces (not hidden reasoning), citations/evidence, clarification, and conversational scope. Demonstrate independent coding agents discovering and using BlackBox, not just chatbot responses. Use the local ACP example only after compatibility verification; separately prove enterprise sign-in/session isolation/permissions if hosted. A simulation is not ACP verification.

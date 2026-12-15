@@ -66,3 +66,7 @@ def queue():
 @app.post("/v1/review/{truth_id}")
 def review(truth_id:str,req:Review):
     return checked(engine.review,truth_id,**req.model_dump())
+
+# Expanded Studio endpoints use the same local database.
+from .studio_api import router as studio_router
+app.include_router(studio_router)

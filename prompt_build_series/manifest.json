@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "mode": "draft-first",
   "phases": [
     {
@@ -235,5 +235,7 @@
       ],
       "initial_status": "pending"
     }
-  ]
+  ],
+  "acceptance_appendix": "STUDIO_ACCEPTANCE.md",
+  "reference_walkthrough": "../docs/studio-v1.md"
 }

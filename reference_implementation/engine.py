@@ -6,9 +6,17 @@ from collections import deque
 from .db import connect
 
 CONTRACTS={r["id"]:r for r in json.loads(Path(__file__).with_name("contracts.json").read_text())}
-GRAINS={"job":"j.id","aircraft":"j.aircraft_id","team":"j.team","position":"j.position","program":"a.program"}
-FILTERS={"aircraft":"j.aircraft_id","team":"j.team","position":"j.position","status":"j.status","charge":"l.charge"}
+GRAINS={"cert":"j.cert","supplier":"o.supplier","severity":"q.severity","area":"w.area","tool":"r.tool","job":"j.id","aircraft":"j.aircraft_id","team":"j.team","position":"j.position","program":"a.program"}
+FILTERS={"cert":"j.cert","supplier":"o.supplier","severity":"q.severity","work_type":"w.work_type","aircraft":"j.aircraft_id","team":"j.team","position":"j.position","status":"j.status","charge":"l.charge"}
 SOURCES={"labor":"labor l JOIN job j ON j.id=l.job_id JOIN aircraft a ON a.id=j.aircraft_id","job":"job j JOIN aircraft a ON a.id=j.aircraft_id","part":"part p JOIN job j ON j.id=p.job_id JOIN aircraft a ON a.id=j.aircraft_id"}
+
+SOURCES.update({
+    "schedule":"schedule s JOIN job j ON j.id=s.job_id JOIN aircraft a ON a.id=j.aircraft_id",
+    "quality":"quality q JOIN job j ON j.id=q.job_id JOIN aircraft a ON a.id=j.aircraft_id",
+    "order_detail":"order_detail o JOIN part p ON p.id=o.part_id JOIN job j ON j.id=p.job_id JOIN aircraft a ON a.id=j.aircraft_id",
+    "work_order":"work_order w JOIN job j ON j.id=w.job_id JOIN aircraft a ON a.id=j.aircraft_id",
+    "resource_requirement":"resource_requirement r JOIN job j ON j.id=r.job_id JOIN aircraft a ON a.id=j.aircraft_id",
+})
 
 def catalog():
     # Never return executable query fragments in the public-facing catalog.

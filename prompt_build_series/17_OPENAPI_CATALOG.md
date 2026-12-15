@@ -14,3 +14,6 @@ OpenAPI validates; generated examples execute against synthetic sandbox; breakin
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Build the developer portal and runnable consumer integration blueprint. Resolve feature request into existing truth, API, MCP tool, version, grain, parameter schema, test expectations, and source evidence. Return needs-scope when no approved capability matches; never generate an unverified SQL path.

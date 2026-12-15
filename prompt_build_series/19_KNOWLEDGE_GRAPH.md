@@ -14,3 +14,6 @@ Test diamond, cycle and disconnected paths; verify no double counting; run repre
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Preserve separate graph types. Implement visual node filtering, drilldown, bounded operational traversal, contract-to-source and contract-to-consumer lineage, with actual service-backed graph data. Support impact assessment when contracts or sources change.

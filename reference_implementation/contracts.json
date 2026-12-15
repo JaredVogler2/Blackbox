@@ -24,7 +24,16 @@
     "evidence": [
       "labor_all.sql"
     ],
-    "unit": "hours"
+    "unit": "hours",
+    "aliases": [
+      "actual labor",
+      "charged labor",
+      "total labor hours"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
   },
   {
     "id": "labor.rework.actual_hours",
@@ -50,7 +59,16 @@
     "evidence": [
       "labor_rework.sql"
     ],
-    "unit": "hours"
+    "unit": "hours",
+    "aliases": [
+      "rework hours",
+      "actual rework",
+      "rework labor"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
   },
   {
     "id": "labor.planned_hours",
@@ -76,7 +94,16 @@
     "evidence": [
       "planned.sql"
     ],
-    "unit": "hours"
+    "unit": "hours",
+    "aliases": [
+      "planned labor",
+      "planned hours",
+      "budgeted hours"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
   },
   {
     "id": "material.late_parts",
@@ -102,7 +129,16 @@
     "evidence": [
       "late_parts.sql"
     ],
-    "unit": "part demands"
+    "unit": "part demands",
+    "aliases": [
+      "late parts",
+      "late material",
+      "past due parts"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
   },
   {
     "id": "labor.rework.open_only",
@@ -124,6 +160,855 @@
       "rework_open.sql",
       "labor_rework.sql"
     ],
-    "unit": "hours"
+    "unit": "hours",
+    "aliases": [
+      "open-only rework"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T1",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
+  },
+  {
+    "id": "labor.baseline_hours",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Actual synthetic labor events labeled BASE.",
+    "source": "labor",
+    "measure": "SUM(l.hours)",
+    "predicate": "l.charge = 'BASE'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "labor_baseline_hours.sql"
+    ],
+    "unit": "hours",
+    "aliases": [
+      "baseline labor",
+      "base hours"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
+  },
+  {
+    "id": "labor.remaining_planned_hours",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Planned hours on open jobs, not actual remaining effort.",
+    "source": "job",
+    "measure": "SUM(j.planned)",
+    "predicate": "j.status = 'open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "labor_remaining_planned_hours.sql"
+    ],
+    "unit": "hours",
+    "aliases": [
+      "remaining planned hours",
+      "open planned hours"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
+  },
+  {
+    "id": "work.total_jobs",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Number of unique job records.",
+    "source": "job",
+    "measure": "COUNT(*)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "work_total_jobs.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "total jobs",
+      "job count",
+      "tasks"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "work"
+  },
+  {
+    "id": "work.open_jobs",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count jobs with status open.",
+    "source": "job",
+    "measure": "COUNT(*)",
+    "predicate": "j.status = 'open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "work_open_jobs.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "open jobs",
+      "incomplete jobs",
+      "remaining jobs"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "work"
+  },
+  {
+    "id": "work.completed_jobs",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count jobs with status complete.",
+    "source": "job",
+    "measure": "COUNT(*)",
+    "predicate": "j.status = 'complete'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "work_completed_jobs.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "completed jobs",
+      "finished jobs"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "work"
+  },
+  {
+    "id": "work.repair_jobs",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count jobs classified as repair, regardless of labor charge.",
+    "source": "work_order",
+    "measure": "COUNT(*)",
+    "predicate": "w.work_type = 'repair'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "area"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "work_type"
+    ],
+    "evidence": [
+      "work_repair_jobs.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "repair jobs",
+      "repair work"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "work"
+  },
+  {
+    "id": "material.total_demands",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count demand rows, not distinct part numbers.",
+    "source": "part",
+    "measure": "COUNT(*)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "material_total_demands.sql"
+    ],
+    "unit": "part demands",
+    "aliases": [
+      "part demands",
+      "total parts"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
+  },
+  {
+    "id": "material.jobs_constrained",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Distinct open jobs with at least one late part demand; non-additive across overlapping groupings.",
+    "source": "part",
+    "measure": "COUNT(DISTINCT j.id)",
+    "predicate": "p.eta_day > p.required_day AND j.status = 'open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "material_jobs_constrained.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "material constrained jobs",
+      "jobs blocked by parts"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
+  },
+  {
+    "id": "material.late_days",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum positive days late across demands, not aircraft delay.",
+    "source": "part",
+    "measure": "SUM(p.eta_day-p.required_day)",
+    "predicate": "p.eta_day > p.required_day",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "material_late_days.sql"
+    ],
+    "unit": "demand-days",
+    "aliases": [
+      "part lateness",
+      "late demand days"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
+  },
+  {
+    "id": "material.late_quantity",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum quantity on late demand rows.",
+    "source": "order_detail",
+    "measure": "SUM(o.quantity)",
+    "predicate": "p.eta_day > p.required_day",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "supplier"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "supplier"
+    ],
+    "evidence": [
+      "material_late_quantity.sql"
+    ],
+    "unit": "units",
+    "aliases": [
+      "late quantity",
+      "late units"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
+  },
+  {
+    "id": "material.open_order_value",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Extended fictional order value for open jobs; not a financial commitment.",
+    "source": "order_detail",
+    "measure": "SUM(o.quantity*o.unit_cost)",
+    "predicate": "j.status='open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "supplier"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "supplier"
+    ],
+    "evidence": [
+      "material_open_order_value.sql"
+    ],
+    "unit": "synthetic USD",
+    "aliases": [
+      "open order value",
+      "material value"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
+  },
+  {
+    "id": "schedule.overdue_jobs",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Open jobs forecast to finish after planned day.",
+    "source": "schedule",
+    "measure": "COUNT(*)",
+    "predicate": "j.status='open' AND s.forecast_day>s.planned_day",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "schedule_overdue_jobs.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "overdue jobs",
+      "behind schedule",
+      "late jobs"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "schedule"
+  },
+  {
+    "id": "schedule.forecast_slip_days",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum positive forecast slip per open job; not delivery delay.",
+    "source": "schedule",
+    "measure": "SUM(s.forecast_day-s.planned_day)",
+    "predicate": "j.status='open' AND s.forecast_day>s.planned_day",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "schedule_forecast_slip_days.sql"
+    ],
+    "unit": "job-days",
+    "aliases": [
+      "schedule slip",
+      "forecast slip"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "schedule"
+  },
+  {
+    "id": "schedule.completed_on_time",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Completed jobs whose actual day is on or before planned day.",
+    "source": "schedule",
+    "measure": "COUNT(*)",
+    "predicate": "s.actual_day IS NOT NULL AND s.actual_day <= s.planned_day",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "schedule_completed_on_time.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "on time completions"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "schedule"
+  },
+  {
+    "id": "quality.total_events",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count fictional quality event rows.",
+    "source": "quality",
+    "measure": "COUNT(*)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "severity"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "severity"
+    ],
+    "evidence": [
+      "quality_total_events.sql"
+    ],
+    "unit": "events",
+    "aliases": [
+      "quality events",
+      "defects"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "quality"
+  },
+  {
+    "id": "quality.open_events",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count quality events not closed.",
+    "source": "quality",
+    "measure": "COUNT(*)",
+    "predicate": "q.state='open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "severity"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "severity"
+    ],
+    "evidence": [
+      "quality_open_events.sql"
+    ],
+    "unit": "events",
+    "aliases": [
+      "open quality events",
+      "open defects"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "quality"
+  },
+  {
+    "id": "quality.major_events",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count quality events classified major.",
+    "source": "quality",
+    "measure": "COUNT(*)",
+    "predicate": "q.severity='major'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "severity"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "severity"
+    ],
+    "evidence": [
+      "quality_major_events.sql"
+    ],
+    "unit": "events",
+    "aliases": [
+      "major defects",
+      "major quality events"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "quality"
+  },
+  {
+    "id": "quality.disposition_hours",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Estimated quality disposition effort; not charged labor.",
+    "source": "quality",
+    "measure": "SUM(q.disposition_hours)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "severity"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert",
+      "severity"
+    ],
+    "evidence": [
+      "quality_disposition_hours.sql"
+    ],
+    "unit": "hours",
+    "aliases": [
+      "disposition hours",
+      "quality effort"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "quality"
+  },
+  {
+    "id": "resource.required_mechanic_slots",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Sum concurrent headcount requirements per open job, not shift capacity.",
+    "source": "resource_requirement",
+    "measure": "SUM(r.mechanics_required)",
+    "predicate": "j.status='open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "tool"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "resource_required_mechanic_slots.sql"
+    ],
+    "unit": "job-mechanic slots",
+    "aliases": [
+      "required mechanic slots",
+      "mechanic demand"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "resource"
+  },
+  {
+    "id": "resource.certified_open_jobs",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count open jobs by required certification; does not establish staffing sufficiency.",
+    "source": "job",
+    "measure": "COUNT(*)",
+    "predicate": "j.status='open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "resource_certified_open_jobs.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "certification demand",
+      "jobs by certification"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "resource"
+  },
+  {
+    "id": "resource.tool_demand",
+    "version": "1.0.0",
+    "status": "published_demo",
+    "definition": "Count open jobs by required tool type; not time-phased demand.",
+    "source": "resource_requirement",
+    "measure": "COUNT(*)",
+    "predicate": "j.status='open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program",
+      "cert",
+      "tool"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status",
+      "cert"
+    ],
+    "evidence": [
+      "resource_tool_demand.sql"
+    ],
+    "unit": "jobs",
+    "aliases": [
+      "tool demand",
+      "tool requirements"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T5-demo",
+    "snapshot": "SIM-2026-01",
+    "domain": "resource"
+  },
+  {
+    "id": "labor.planned_hours.fanout_candidate",
+    "version": "0.1.0",
+    "status": "candidate",
+    "definition": "Rejected-pattern candidate: planned job hours repeated by joining labor events. Requires review; cannot execute as a truth.",
+    "source": "job",
+    "measure": "SUM(j.planned)",
+    "predicate": "1=1",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status"
+    ],
+    "evidence": [
+      "fanout_bad.sql",
+      "planned.sql"
+    ],
+    "unit": "hours",
+    "aliases": [
+      "duplicated planned"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T1",
+    "snapshot": "SIM-2026-01",
+    "domain": "labor"
+  },
+  {
+    "id": "material.late_parts.open_only_candidate",
+    "version": "0.1.0",
+    "status": "candidate",
+    "definition": "Candidate variant: late part demand only on open jobs. Scope differs from all-job late part demand.",
+    "source": "part",
+    "measure": "COUNT(*)",
+    "predicate": "p.eta_day>p.required_day AND j.status='open'",
+    "grains": [
+      "job",
+      "aircraft",
+      "team",
+      "position",
+      "program"
+    ],
+    "filters": [
+      "aircraft",
+      "team",
+      "position",
+      "status"
+    ],
+    "evidence": [
+      "late_parts_open.sql",
+      "late_parts.sql"
+    ],
+    "unit": "part demands",
+    "aliases": [
+      "open late parts variant"
+    ],
+    "owner": "Synthetic domain steward",
+    "maturity": "T1",
+    "snapshot": "SIM-2026-01",
+    "domain": "material"
   }
 ]

@@ -14,3 +14,6 @@ Exercise reviewer and unauthorized roles, stale revision, missing evidence, down
 
 ## Completion protocol
 Run targeted tests and record exact commands, outputs, source/evidence references, changed paths and unresolved risks. Update build_state/manifest.json and the review queue. Mark passed only if the gate is evidenced; mark blocked with reason and next action otherwise. Proceed with independent phases where safe. Do not publish enterprise truth, push outside approved GitLab or deploy production without explicit approval.
+
+## Expanded Studio acceptance requirements
+Implement the complete twelve-module Intelligence Studio according to STUDIO_ACCEPTANCE.md. All metrics and graphs must reflect actual approved data or labeled synthetic fixtures. Provide review decisions, export, correction diff, test status, and role-gated publication. Integrate NEO playground, API/MCP consoles, developer portal and build monitor.
