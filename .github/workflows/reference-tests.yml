@@ -14,10 +14,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r interop/requirements.txt
       - run: python -m performance.validate_manifest
       - run: node --check reference_implementation/studio.js
-      - run: python -m pytest -q
+      - run: python -m pytest -q tests interop/tests
   performance:
     runs-on: ubuntu-latest
     timeout-minutes: 15
