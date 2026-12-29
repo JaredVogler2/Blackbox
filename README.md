@@ -14,6 +14,10 @@ python -m uvicorn reference_implementation.api:app --host 127.0.0.1 --port 8000
 ```
 Open http://127.0.0.1:8000/ for Truth Studio or http://127.0.0.1:8000/docs for OpenAPI. Use localhost only; the demo is intentionally unauthenticated. For a fresh database use a different --db path and set BLACKBOX_DB to the same path for API and MCP.
 
+### Optional local interoperability API
+
+The [loopback interoperability service](interop/README.md) runs independently of Studio. It provides authenticated synthetic REST and GraphQL reads, a separate approval workflow for FOCUS knowledge files, a durable CloudEvents feed and optional local NEO questions. The workflow publishes only reviewed synthetic text and leaves executable demo contracts unchanged.
+
 ### MCP and ingestion
 ```bash
 python -m reference_implementation.mcp_server

@@ -1,0 +1,2 @@
+-r ../requirements.txt
+graphql-core>=3.2.6,<3.3
